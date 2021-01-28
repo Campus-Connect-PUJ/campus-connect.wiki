@@ -11,6 +11,7 @@ Cabe aclarar que para el desarrollo de este proyecto el uso de los comandos "git
 Todo proyecto, por defecto, debería tener al menos dos ramas infinitas para su desarrollo. Esta metodología define que deben existir dos ramas principales:
 * master
 * develop
+
 ![Ramas principales](https://cleventy.com/wp-content/uploads/2020/03/main-branches-250x377.png)
 
 ## Rama master
@@ -38,18 +39,18 @@ Convención de nombres: estas ramas se pueden nombrar de cualquier forma, except
 ![Ramas feature](https://cleventy.com/wp-content/uploads/2020/03/feature-branches-136x365.png)
 
 ### Crear una rama feature
-`$ git checkout -b feature/myfetaure develop
-Switched to a new branch "feature/myfetaure"` 
+`$ git checkout -b feature/myfetaure develop`
+`Switched to a new branch "feature/myfetaure"` 
 
 ### Finalizar una rama feature
-`$ git checkout develop
-Switched to branch 'develop'
-$ git merge --no-ff feature/myfetaure
-Updating ea1b82a..05e9557
-(Summary of changes)
-$ git branch -d feature/myfetaure
-Deleted branch feature/myfetaure (was 05e9557).
-$ git push origin develop`
+`$ git checkout develop`
+`Switched to branch 'develop'`
+`$ git merge --no-ff feature/myfetaure`
+`Updating ea1b82a..05e9557`
+`(Summary of changes)`
+`$ git branch -d feature/myfetaure`
+`Deleted branch feature/myfetaure (was 05e9557).`
+`$ git push origin develop`
 
 ## Ramas release
 
@@ -58,10 +59,73 @@ Como las ramas feature, las ramas release también tienen que surgir de la rama 
 Convención de nombres: deben de seguir la siguiente convención: release-*, sustituyendo el * por el número de versión (1.1, 2.3, 4.7, etc)
 
 ### Crear rama release
-`$ git checkout -b release-1.2 develop
-Switched to a new branch "release-1.2"
-(Hacer las modificaciones necesarias)
-$ git commit -a -m "Release version 1.2 of the project"
-[release-1.2 74d9424] Release version 1.2 of the project
-1 files changed, 1 insertions(+), 1 deletions(-)`
+`$ git checkout -b release-1.2 develop`
+`Switched to a new branch "release-1.2"`
+`(Hacer las modificaciones necesarias)`
+`$ git commit -a -m "Release version 1.2 of the project"`
+`[release-1.2 74d9424] Release version 1.2 of the project`
+`1 files changed, 1 insertions(+), 1 deletions(-)`
 
+### Finalizar una rama release
+Primero debemos actualizar la rama master.
+`$ git checkout master`
+`Switched to branch 'master'`
+`$ git merge --no-ff release-1.2`
+`Merge made by recursive.`
+`(Summary of changes)`
+`$ git tag -a 1.2`
+
+A continuación, debemos guardar esos cambios en la rama develop.
+
+`$ git checkout develop`
+`Switched to branch 'develop'`
+`$ git merge --no-ff release-1.2`
+`Merge made by recursive.`
+`(Summary of changes)`
+
+Una vez integrada la rama tanto en master como en develop eliminaremos la rama en el repositorio local.
+
+`$ git branch -d release-1.2`
+`Deleted branch release-1.2 (was ff452fe).`
+
+## Ramas hotfix
+
+Estas ramas surgen de la rama master. Contienen una versión de producción con un error que se desea arreglar urgentemente. Una vez arreglado el error, se incluye el contenido de esta rama en las ramas master y develop para subsanar el error. Además, hay que marcar la versión arreglada de producción con un tag en la rama master.
+
+Convención de nombres: deben de seguir la siguiente convención: hotfix-*, sustituyendo el * por el número de la revisión (1.1.5, 2.3.1, 4.7.9, etc)
+
+![Ramas hotfix](https://cleventy.com/wp-content/uploads/2020/03/hotfix-branches-250x337.png)
+
+### Crear una rama hotfix
+
+`$ git checkout -b hotfix-1.2.1 master`
+`Switched to a new branch "hotfix-1.2.1"`
+`(Hacer las modificaciones necesarias)`
+`$ git commit -a -m "Bumped version number to 1.2.1"`
+`[hotfix-1.2.1 41e61bb] Bumped version number to 1.2.1`
+`1 files changed, 1 insertions(+), 1 deletions(-)`
+
+### Finalizar una rama hotfix
+Primero debemos actualizar la rama master y etiquetarla.
+
+`$ git checkout master`
+`Switched to branch 'master'`
+`$ git merge --no-ff hotfix-1.2.1`
+`Merge made by recursive.`
+`(Summary of changes)`
+`$ git tag -a 1.2.1`
+
+A continuación debemos incluir el hotfix en develop también.
+
+`$ git checkout develop`
+`Switched to branch 'develop'`
+`$ git merge --no-ff hotfix-1.2.1`
+`Merge made by recursive.`
+`(Summary of changes)`
+
+Una vez integrada la rama tanto en master como en develop eliminaremos la rama en el repositorio local.
+
+`$ git branch -d hotfix-1.2.1`
+`Deleted branch hotfix-1.2.1 (was abbe5d6).`
+
+Tomado de: [Qué es Git flow y cómo funciona ](https://cleventy.com/que-es-git-flow-y-como-funciona/)
