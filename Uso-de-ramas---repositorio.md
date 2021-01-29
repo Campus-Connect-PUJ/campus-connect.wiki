@@ -187,3 +187,6 @@ Esta será el tipo de rama sobre el cual se realice la mayor cantidad de trabajo
 **Se creará una rama por funcionalidad** y, al realizar el merge con la rama de develop correspondiente, dicha rama de feature no se volverá a utilizar. _La nomenclatura de este tipo de ramas será de la forma "ft-*" reemplazando * por el nombre de la funcionalidad definida en reuniones posteriores_. 
 
 Importante resaltar que cada rama de funcionalidad creada debe ser subida al repositorio en Github, si se desea contar con una rama de trabajo local puede tener cualquier otro nombre pero se debe subir el trabajo realizado a la rama tipo feature definida para ese trabajo. _El integrante asignad@ es el responsable de la creación de la rama correspondiente_ y de avisar cuando se pueda realizar el merge a la rama develop correspondiente.  
+
+### Rama hotfix 
+Las ramas hotfix serán usadas sobre la rama master para corregir errores pequeños de forma rápida. _La nomenclatura de estas ramas será "hf-*" cambiando el * por un nombre describiendo el error corregido_. Cada rama de este tipo solo contará con los commits necesarios para corregir el error definido. Si el error requiere un trabajo mayor se debe crear una rama tipo feature y arreglar la funcionalidad en esa rama para que sea agregada en la siguiente versión de la aplicación. 
