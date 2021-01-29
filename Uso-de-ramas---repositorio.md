@@ -166,4 +166,24 @@ Una vez integrada la rama tanto en master como en develop eliminaremos la rama e
 
 `Deleted branch hotfix-1.2.1 (was abbe5d6).`
 
+
 Tomado de: [Qué es Git flow y cómo funciona ](https://cleventy.com/que-es-git-flow-y-como-funciona/)
+
+# Uso en el proyecto Campus Connect 
+Tomando en cuenta lo descrito anteriormente se procederá a explicar la implementación de esto en el proyecto Campus Connect. 
+
+## Rama master
+En esta rama se encontrarán las _versiones estables del proyecto_. **No** todos los integrantes del proyecto podrán hacer cambios sobre esta rama. Por cada una de los sprints debería existir al menos un commit en esta rama. 
+
+## Rama develop  
+La rama develop contendrá _los commits presupuestados para la siguiente versión_. Se compondrá de los merge de las ramas de apoyo para conformar asi uno de los commits de la rama master. _El nombre de la rama develop será "develop-*" cambiando el * por el número de la versión de develop que se está trabajando_. Cuando los cambios en esta rama ya sean consistentes y se obtenga una versión estable se procede a realizar el merge con la rama master. 
+
+## Ramas de apoyo 
+Para simplificar un poco el uso de las ramas de apoyo descritas anteriormente se decide utiliza dos tipos de ramas de esta categoria: las ramas feature y las ramas hotfix; las cuales se explicarán a continuación.  
+
+### Rama feature 
+Esta será el tipo de rama sobre el cual se realice la mayor cantidad de trabajo. _En esta se encontrarán cada uno de los commits realizados por cada integrante del grupo sobre una funcionalidad en específico_. 
+
+**Se creará una rama por funcionalidad** y, al realizar el merge con la rama de develop correspondiente, dicha rama de feature no se volverá a utilizar. _La nomenclatura de este tipo de ramas será de la forma "ft-*" reemplazando * por el nombre de la funcionalidad definida en reuniones posteriores_. 
+
+Importante resaltar que cada rama de funcionalidad creada debe ser subida al repositorio en Github, si se desea contar con una rama de trabajo local puede tener cualquier otro nombre pero se debe subir el trabajo realizado a la rama tipo feature definida para ese trabajo. _El integrante asignad@ es el responsable de la creación de la rama correspondiente_ y de avisar cuando se pueda realizar el merge a la rama develop correspondiente.  
