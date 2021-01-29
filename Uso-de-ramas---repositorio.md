@@ -40,6 +40,7 @@ Convención de nombres: estas ramas se pueden nombrar de cualquier forma, except
 
 ### Crear una rama feature
 `$ git checkout -b feature/myfetaure develop`
+
 `Switched to a new branch "feature/myfetaure"` 
 
 ### Finalizar una rama feature
